@@ -1,0 +1,29 @@
+# Geliştirme Notları
+
+Her çalışma oturumunda başta oku, sonda güncelle.
+
+## Proje özeti
+TikTok canlı yayınında izleyicilerle birlikte oynanan oyun. Teknoloji: Node.js + tarayıcıda çalışan oyun (OBS/TikTok Live Studio'ya eklenir). Oyun fikri henüz netleşmedi.
+
+## Aktif işler
+| Kim | Dal | Konu / dosyalar |
+|-----|-----|-----------------|
+| -   | -   | -               |
+
+## Kararlar
+| Tarih | Karar | Neden |
+|-------|-------|-------|
+| 2026-12-14 | Node.js + tarayıcı oyunu | TikTok canlı bağlantı kütüphaneleri Node tabanlı; launcher basit kalır |
+| 2026-12-14 | Launcher: `Baslat.bat` / `Baslat.command`, `git pull --ff-only` | Çift tıkla güncelle ve çalıştır; yerel değişikliğin üzerine yazmaz |
+| 2026-12-14 | Her yapay zeka ayrı dalda çalışır | Çakışmayı önlemek |
+
+## Yapılacaklar
+- [ ] Oyun fikrini ve oynanışı netleştir
+- [ ] TikTok canlı yayın bağlantısını seç ve dene
+- [ ] Test aracını seç, `CODING_RULES.md`'ye ekle
+
+## Fikirler / Sorunlar
+-
+
+## Oturum günlüğü
+- 2026-12-14: Proje temeli kuruldu (belgeler, launcher, boş sunucu).
