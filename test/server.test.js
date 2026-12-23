@@ -309,3 +309,18 @@ test('npm start komutu sunucuyu açar', async (t) => {
   });
   assert.equal((await fetch(url)).status, 200);
 });
+
+test('eksik görsel 204 döner, diğer eksik dosyalar 404 kalır', async (t) => {
+  const { port } = await start(t);
+  assert.equal((await request(port, '/assets/yok.png')).status, 204);
+  assert.equal((await request(port, '/yok.png')).status, 404);
+  assert.equal((await request(port, '/assets/yok.js')).status, 404);
+  assert.equal((await request(port, '/assets/..%2f..%2fyok.png')).status, 404);
+});
+
+test('oyun ekranının dosyaları sunulur', async (t) => {
+  const { port } = await start(t);
+  for (const file of ['/client.js', '/draw.js', '/speech.js', '/style.css']) {
+    assert.equal((await request(port, file)).status, 200, file);
+  }
+});

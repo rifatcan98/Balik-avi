@@ -10,6 +10,12 @@ const CONTENT_TYPES = {
   '.css': 'text/css; charset=utf-8',
   '.png': 'image/png',
 };
+// İsteğe bağlı görseller: yoksa 204 döner, tarayıcı konsola hata yazmaz.
+const ASSET_DIR = path.join(PUBLIC_DIR, 'assets') + path.sep;
+
+function isOptionalAsset(file) {
+  return Boolean(file?.startsWith(ASSET_DIR)) && path.extname(file) === '.png';
+}
 
 // Yol public klasörünün içinde kalmıyorsa null döner.
 function resolvePublic(url) {
@@ -22,16 +28,18 @@ function resolvePublic(url) {
 }
 
 export async function serveStatic(req, res) {
+  let file = null;
   try {
-    const file = resolvePublic(req.url);
+    file = resolvePublic(req.url);
     const type = file && CONTENT_TYPES[path.extname(file)];
     if (!type) return notFound(res);
     const body = await readFile(file);
     res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-cache' });
     res.end(body);
-  } catch {
+  } catch (error) {
     // Olmayan dosya ya da bozuk adres.
-    notFound(res);
+    if (error?.code === 'ENOENT' && isOptionalAsset(file)) res.writeHead(204).end();
+    else notFound(res);
   }
 }
 

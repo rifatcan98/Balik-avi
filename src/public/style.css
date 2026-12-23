@@ -1,0 +1,83 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #04111f;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-weight: bold;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 9:16 sahne pencereye oranı bozulmadan sığar; --u sahne genişliğinin yüzde biri. */
+#stage {
+  --u: min(1vw, 0.5625vh);
+  position: relative;
+  width: calc(var(--u) * 100);
+  aspect-ratio: 9 / 16;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#banner,
+#sim-badge,
+#paused-badge,
+#start {
+  position: absolute;
+  color: #fff;
+  text-align: center;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#banner {
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: calc(var(--u) * 2);
+  background: #d11a2a;
+  font-size: calc(var(--u) * 4.2);
+}
+
+#sim-badge {
+  top: calc(var(--u) * 43);
+  left: calc(var(--u) * 2);
+  padding: calc(var(--u) * 0.8) calc(var(--u) * 2);
+  border-radius: calc(var(--u) * 2);
+  background: #7b2fbf;
+  font-size: calc(var(--u) * 3.4);
+}
+
+#paused-badge {
+  top: 33%;
+  left: 15%;
+  right: 15%;
+  padding: calc(var(--u) * 3);
+  border-radius: calc(var(--u) * 3);
+  background: rgba(0, 0, 0, 0.8);
+  font-size: calc(var(--u) * 5);
+}
+
+#start {
+  bottom: 24%;
+  left: 12%;
+  right: 12%;
+  padding: calc(var(--u) * 4);
+  border: calc(var(--u) * 0.6) solid #fff;
+  border-radius: calc(var(--u) * 6);
+  background: #e4572e;
+  font: inherit;
+  font-size: calc(var(--u) * 5);
+  cursor: pointer;
+}
