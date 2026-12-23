@@ -10,9 +10,13 @@ TikTok canlı yayınında izleyicilerle birlikte oynanan oyun.
 | macOS   | `Baslat.command`   |
 
 Açılışta otomatik olarak GitHub'dan son sürüm çekilir, bağımlılıklar kurulur ve oyun başlar.
-Gerekli: [Node.js](https://nodejs.org) 18+ ve Git. Yerel değişiklik varsa güncelleme atlanır, internet yoksa mevcut sürümle açılır.
+Gerekli: [Node.js](https://nodejs.org) 20+ ve Git. Yerel değişiklik varsa güncelleme atlanır, internet yoksa mevcut sürümle açılır.
 
 macOS'ta ilk açılışta engellenirse: dosyaya sağ tık → Aç. İzin hatası alırsanız: `chmod +x Baslat.command`.
+
+## Test
+
+`npm test`
 
 ## Belgeler
 

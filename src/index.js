@@ -1,5 +1,5 @@
 // Geçici başlangıç sunucusu. Oyun geliştirilince değiştirilecek.
-const http = require('http');
+import http from 'node:http';
 
 const PORT = process.env.PORT || 3000;
 

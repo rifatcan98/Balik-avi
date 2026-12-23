@@ -1,0 +1,17 @@
+// Tüm oyun sayıları burada durur.
+export const CONFIG = {
+  maxNameLength: 16,
+  fallbackName: 'Balıkçı',
+  maxVisibleFishers: 30,
+  castCommand: 'olta',
+  castCooldownMs: 8000,
+  topCount: 5,
+  bossIntervalMs: 480000,
+  // weight: normal yem, baitWeight: iyi yem. announce: av duyurulur.
+  fish: [
+    { id: 'small', label: 'küçük balık', points: 1, weight: 60, baitWeight: 30, announce: false },
+    { id: 'medium', label: 'orta balık', points: 3, weight: 28, baitWeight: 40, announce: false },
+    { id: 'big', label: 'büyük balık', points: 8, weight: 10, baitWeight: 24, announce: true },
+    { id: 'rare', label: 'nadir balık', points: 20, weight: 2, baitWeight: 6, announce: true },
+  ],
+};

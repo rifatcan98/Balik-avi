@@ -21,7 +21,7 @@ TikTok canlı yayınında izleyicilerle birlikte oynanan oyun. Teknoloji: Node.j
 ## Yapılacaklar
 - [ ] Oyun fikrini ve oynanışı netleştir
 - [ ] TikTok canlı yayın bağlantısını seç ve dene
-- [ ] Test aracını seç, `CODING_RULES.md`'ye ekle
+- [x] Test aracını seç, `CODING_RULES.md`'ye ekle (`node:test`)
 
 ## Fikirler / Sorunlar
 -
@@ -29,3 +29,4 @@ TikTok canlı yayınında izleyicilerle birlikte oynanan oyun. Teknoloji: Node.j
 ## Oturum günlüğü
 - 2026-12-14: Proje temeli kuruldu (belgeler, launcher, boş sunucu).
 - 2026-12-23: Yapay zeka giriş dosyaları eklendi (CLAUDE, AGENTS, GEMINI, Copilot) ve web sohbeti başlangıç metni yazıldı.
+- 2026-12-23: Uygulama planı Görev 1 (ad temizleme, oyun motorunun temeli) yapıldı.
