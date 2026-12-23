@@ -19,4 +19,5 @@ macOS'ta ilk açılışta engellenirse: dosyaya sağ tık → Aç. İzin hatası
 - [Kodlama kuralları](docs/CODING_RULES.md)
 - [Yapay zeka ve ortak çalışma](docs/AI_COLLABORATION.md)
 - [Geliştirme notları](docs/DEV_NOTES.md)
+- [Web sohbeti için başlangıç metni](docs/WEB_CHAT_PROMPT.md)
 - [Değişiklik günlüğü](CHANGELOG.md)

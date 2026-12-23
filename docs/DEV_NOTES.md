@@ -27,3 +27,4 @@ TikTok canlı yayınında izleyicilerle birlikte oynanan oyun. Teknoloji: Node.j
 
 ## Oturum günlüğü
 - 2026-12-14: Proje temeli kuruldu (belgeler, launcher, boş sunucu).
+- 2026-12-23: Yapay zeka giriş dosyaları eklendi (CLAUDE, AGENTS, GEMINI, Copilot) ve web sohbeti başlangıç metni yazıldı.
