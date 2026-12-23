@@ -8,7 +8,7 @@ TikTok canlı yayınında izleyicilerle birlikte oynanan oyun. Teknoloji: Node.j
 ## Aktif işler
 | Kim | Dal | Konu / dosyalar |
 |-----|-----|-----------------|
-| -   | -   | -               |
+| Claude | ai/claude/oyun-tasarimi | Oyun tasarımı (onay bekliyor): docs/superpowers/specs/2026-12-23-oyun-tasarimi-design.md |
 
 ## Kararlar
 | Tarih | Karar | Neden |
@@ -16,6 +16,7 @@ TikTok canlı yayınında izleyicilerle birlikte oynanan oyun. Teknoloji: Node.j
 | 2026-12-14 | Node.js + tarayıcı oyunu | TikTok canlı bağlantı kütüphaneleri Node tabanlı; launcher basit kalır |
 | 2026-12-14 | Launcher: `Baslat.bat` / `Baslat.command`, `git pull --ff-only` | Çift tıkla güncelle ve çalıştır; yerel değişikliğin üzerine yazmaz |
 | 2026-12-14 | Her yapay zeka ayrı dalda çalışır | Çakışmayı önlemek |
+| 2026-12-23 | Oyun kendi kendine döner; kısa gözetimli oturumlar | Kullanıcı kameraya/sese çıkmayacak; kesintisiz yayın daha riskli |
 
 ## Yapılacaklar
 - [ ] Oyun fikrini ve oynanışı netleştir
