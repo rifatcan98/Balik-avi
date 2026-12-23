@@ -8,7 +8,7 @@ TikTok canlı yayınında izleyicilerle birlikte oynanan oyun. Teknoloji: Node.j
 ## Aktif işler
 | Kim | Dal | Konu / dosyalar |
 |-----|-----|-----------------|
-| Claude | ai/claude/oyun-tasarimi | Oyun tasarımı (onay bekliyor): docs/superpowers/specs/2026-12-23-oyun-tasarimi-design.md |
+| Claude | ai/claude/oyun-tasarimi | Oyun tasarımı (onaylandı) ve uygulama planı: docs/superpowers/specs/2026-12-23-oyun-tasarimi-design.md |
 
 ## Kararlar
 | Tarih | Karar | Neden |

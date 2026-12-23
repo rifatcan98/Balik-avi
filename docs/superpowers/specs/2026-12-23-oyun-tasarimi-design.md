@@ -1,6 +1,6 @@
 # Balık Avı – Oyun Tasarımı
 
-Durum: **onay bekliyor**.
+Durum: **onaylandı** (2026-12-23).
 
 ## Amaç
 TikTok canlı yayınında izleyicilerin birlikte oynadığı, hediye göndermek istediği ve yayıncıya gelir getirebilen bir balık avı oyunu. Yayıncı konuşmadan ve kameraya çıkmadan, oyun kendi kendine döner.
