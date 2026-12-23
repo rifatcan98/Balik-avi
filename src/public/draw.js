@@ -322,7 +322,7 @@ function drawFisherName(ctx, fisher, now) {
   label(ctx, fisher.name, x, y + 55, { size: 32, color, width: COLUMN_WIDTH - 10 });
 }
 
-function startNotice({ kind, text }, fishers, now) {
+function startNotice({ kind, effect, text }, fishers, now) {
   notice = { text, at: now };
   // Adı en uzun eşleşen: "Ayşe" ile "Ayşe 8" karışmaz.
   const fisher = fishers
@@ -330,12 +330,12 @@ function startNotice({ kind, text }, fishers, now) {
     .sort((a, b) => b.name.length - a.name.length)[0];
   const spot = fisher ? slotPosition(slots.get(fisher.userId)) : { x: WIDTH / 2, y: 990 };
   if (kind === 'catch') {
-    const fish = text.includes('nadir') ? 'fish-rare' : 'fish-big';
+    const fish = effect === 'rare' ? 'fish-rare' : 'fish-big';
     addEffect({ type: 'jump', kind: fish, x: spot.x, y: spot.y + 20, dir: spot.x > WIDTH / 2 ? -1 : 1, height: 230, at: now });
   } else if (kind === 'gift') {
     addEffect({ type: 'splash', x: spot.x, y: spot.y + 30, at: now });
-    if (text.includes(' ağ attı')) addEffect({ type: 'net', ...spot, at: now });
-    if (text.includes('zıpkını')) {
+    if (effect === 'net') addEffect({ type: 'net', ...spot, at: now });
+    if (effect === 'harpoon') {
       addEffect({ type: 'harpoon', ...spot, at: now });
       addEffect({ type: 'celebrate', title: 'ALTIN ZIPKIN!', name: fisher?.name ?? '', at: now + 700 });
     }

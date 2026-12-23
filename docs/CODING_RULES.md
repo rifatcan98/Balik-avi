@@ -1,7 +1,7 @@
 # Kodlama Kuralları
 
 ## Genel
-- Dil: JavaScript (Node.js 20+, ES modülleri). Kod, değişken ve fonksiyon adları İngilizce; yorumlar ve belgeler Türkçe olabilir.
+- Dil: JavaScript (Node.js 22+, ES modülleri). Kod, değişken ve fonksiyon adları İngilizce; yorumlar ve belgeler Türkçe olabilir.
 - Girinti 2 boşluk, UTF-8, LF satır sonu (`.editorconfig` uygulanır). `.bat` dosyaları CRLF.
 - Bir fonksiyon tek iş yapar; kısa tut. Gereksiz soyutlama ekleme.
 - Sihirli sayı yok: sabitler dosya başında veya `src/config` altında isimlendirilir.

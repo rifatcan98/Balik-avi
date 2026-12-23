@@ -116,3 +116,12 @@ test('başlangıç anlık görüntüsü ve tick', () => {
     nextBossAt: START + 480000,
   });
 });
+
+test('duyuru etkisi addan değil oyundan gelir', () => {
+  const engine = makeEngine(() => 0.99);
+  const [, caught] = engine.handle(comment('u1', 'olta', 'Ali'), START);
+  assert.equal(caught.effect, 'rare');
+  const gift = (coins) =>
+    engine.handle({ type: 'gift', userId: 'u1', name: 'zıpkını', coins }, START)[0].effect;
+  assert.deepEqual([1, 10, 100, 500].map(gift), ['bait', 'net', 'boat', 'harpoon']);
+});

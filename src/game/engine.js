@@ -74,7 +74,7 @@ export function createEngine({ now: startedAt, random }) {
     const multiplier = player.boatUntil > now ? CONFIG.gifts.boat.scoreMultiplier : 1;
     player.score += fish.points * multiplier;
     const notices = fish.announce
-      ? [{ kind: 'catch', priority: 2, text: `${player.name} ${fish.label} tuttu!` }]
+      ? [{ kind: 'catch', effect: fish.id, priority: 2, text: `${player.name} ${fish.label} tuttu!` }]
       : [];
     return [...notices, ...strike(player, CONFIG.boss.damagePerCast, now)];
   }
@@ -119,13 +119,14 @@ export function createEngine({ now: startedAt, random }) {
     });
   }
 
-  function giftNotice(player, effectText) {
-    return { kind: 'gift', priority: 3, text: `${player.name} ${effectText}` };
+  // effect çizim içindir; ekran etkisi izleyici adındaki kelimelerden tanınmaz.
+  function giftNotice(player, effect, effectText) {
+    return { kind: 'gift', effect, priority: 3, text: `${player.name} ${effectText}` };
   }
 
   // Zıpkın, her hediyenin jeton darbesine ek olarak büyük darbe vurur.
   function harpoon(player, now) {
-    const notice = giftNotice(player, 'altın zıpkını fırlattı!');
+    const notice = giftNotice(player, 'harpoon', 'altın zıpkını fırlattı!');
     return [notice, ...strike(player, CONFIG.gifts.harpoon.bossDamage, now)];
   }
 
@@ -134,14 +135,14 @@ export function createEngine({ now: startedAt, random }) {
     if (coins >= golden.minCoins) return harpoon(player, now);
     if (coins >= boat.minCoins) {
       player.boatUntil = extend(player.boatUntil, now, boat.durationMs);
-      return [giftNotice(player, 'tekneye bindi, puanı ikiye katlandı!')];
+      return [giftNotice(player, 'boat', 'tekneye bindi, puanı ikiye katlandı!')];
     }
     if (coins >= net.minCoins) {
       const catches = castMany(player, now, net.casts);
-      return [giftNotice(player, `ağ attı, ${net.casts} balık birden!`), ...catches];
+      return [giftNotice(player, 'net', `ağ attı, ${net.casts} balık birden!`), ...catches];
     }
     player.baitUntil = extend(player.baitUntil, now, bait.durationMs);
-    return [giftNotice(player, 'iyi yem aldı!')];
+    return [giftNotice(player, 'bait', 'iyi yem aldı!')];
   }
 
   function onGift(event, now) {

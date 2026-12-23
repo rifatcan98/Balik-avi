@@ -1,5 +1,6 @@
 // Sunucudan gelen durumu dinler ve sahneyi her karede çizdirir.
 import { SPRITE_NAMES, drawFrame, resetScene, showNotice } from './draw.js';
+import { isPauseKey } from './keys.js';
 import { enableSpeech, speak, stopSpeech } from './speech.js';
 
 const RETRY_MS = 3000;
@@ -117,7 +118,7 @@ startButton.addEventListener('click', () => {
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key.toLowerCase() === 'p' && !event.repeat) togglePause();
+  if (isPauseKey(event)) togglePause();
 });
 
 connect();
