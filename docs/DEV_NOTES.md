@@ -24,11 +24,11 @@ TikTok canlı yayınında izleyicilerle birlikte oynanan oyun. Teknoloji: Node.j
 - [ ] Gerçek yayında dene
 - [ ] Windows ve macOS'ta `Baslat` dosyalarını dene
 - [ ] OBS / TikTok LIVE Studio'da pencere yakalama ve sesi dene
-- [ ] Görselleri üret (`docs/ASSETS.md`)
+- [x] Görselleri üret (`docs/ASSETS.md`)
 - [x] Test aracını seç, `CODING_RULES.md`'ye ekle (`node:test`)
 
 ## Fikirler / Sorunlar
-- Denenmedi: gerçek TikTok yayını, Windows, macOS, OBS / LIVE Studio'da ses, gerçek Türkçe konuşma sesi, üretilmiş görseller.
+- Denenmedi: gerçek TikTok yayını, Windows, macOS, OBS / LIVE Studio'da ses, gerçek Türkçe konuşma sesi.
 - `tiktok-live-connector` AGPL-3.0: oyun dağıtılacak ya da satılacaksa lisans değerlendirilmeli.
 
 ## Oturum günlüğü
@@ -43,3 +43,4 @@ TikTok canlı yayınında izleyicilerle birlikte oynanan oyun. Teknoloji: Node.j
 - 2026-12-23: Uygulama planı Görev 7 (oyun ekranı ve ses, `src/public/`) yapıldı. İsteğe bağlı görseller `src/public/assets/<ad>.png`; yoksa sunucu 204 döner ve sahne kodla çizilir. Ağ, zıpkın ve nadir balık efektleri duyurunun `effect` alanından tanınır (`draw.js` `startNotice`). Gerçek Türkçe ses, Windows/macOS ve OBS/Live Studio ile denenmedi.
 - 2026-12-23: Uygulama planı Görev 8 (belgeler, uçtan uca kontrol) yapıldı. Node 22+; `--open` ile tarayıcı sunucu hazır olunca açılır; 11 dakikalık benzetim hatasız geçti.
 - 2026-12-23: Son inceleme düzeltmeleri. Zıpkın ve dev balık duyuruları öncelik 4; `catch`/`gift` duyuruları `userId` ve `name` taşır. Ad filtresi aksan/rakam hilelerini ve harf harf yazımı da yakalar; kelime içine tek ayraç koyma (ör. "oro.spu") yakalanmaz.
+- 2026-12-23: Antigravity görselleri (PR #2) kontrol edildi, benzetimde denendi ve main'e birleştirildi; tekne hizası düzeltildi.
