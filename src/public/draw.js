@@ -302,7 +302,7 @@ function drawFisher(ctx, sprites, fisher, now) {
   }
   drawPerson(ctx, sprites, x, y, seed, now);
   if (hasBoat) {
-    if (!sprite(ctx, sprites.boat, x, y + 10, 190)) {
+    if (!sprite(ctx, sprites.boat, x, y - 40, 190)) {
       ctx.fillStyle = '#5a3a1c';
       ctx.fillRect(x - 58, y - 92, 6, 96);
       polygon(ctx, [[x - 58, y - 92], [x - 94, y - 68], [x - 58, y - 46]], '#ff5a5a');
