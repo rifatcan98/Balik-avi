@@ -91,9 +91,13 @@ export function createEngine({ now: startedAt, random }) {
     });
   }
 
+  function giftNotice(player, effectText) {
+    return { kind: 'gift', priority: 3, text: `${player.name} ${effectText}` };
+  }
+
   // Dev balık darbesi (CONFIG.gifts.harpoon.bossDamage) buraya bağlanacak.
   function harpoon(player) {
-    return [{ kind: 'gift', priority: 3, text: `${player.name} altın zıpkını fırlattı!` }];
+    return [giftNotice(player, 'altın zıpkını fırlattı!')];
   }
 
   function onGift(event, now) {
@@ -104,12 +108,14 @@ export function createEngine({ now: startedAt, random }) {
       if (coins >= golden.minCoins) return harpoon(player);
       if (coins >= boat.minCoins) {
         player.boatUntil = extend(player.boatUntil, now, boat.durationMs);
-      } else if (coins >= net.minCoins) {
-        return castMany(player, now, net.casts);
-      } else if (coins >= bait.minCoins) {
-        player.baitUntil = extend(player.baitUntil, now, bait.durationMs);
+        return [giftNotice(player, 'tekneye bindi, puanı iki katı!')];
       }
-      return [];
+      if (coins >= net.minCoins) {
+        const catches = castMany(player, now, net.casts);
+        return [giftNotice(player, `ağ attı, ${net.casts} balık birden!`), ...catches];
+      }
+      player.baitUntil = extend(player.baitUntil, now, bait.durationMs);
+      return [giftNotice(player, 'iyi yem aldı, sırada daha büyük balıklar!')];
     });
   }
 

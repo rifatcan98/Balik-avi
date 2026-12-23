@@ -83,11 +83,11 @@ test('yem süresince iyi yem ağırlığı kullanılır, dolunca biter', () => {
 });
 
 test('hediye sınır değerleri doğru etkiyi verir', () => {
-  const none = { bait: 0, boat: 0, score: 0, gift: false };
+  const none = { bait: 0, boat: 0, score: 0 };
   const bait = { ...none, bait: START + 60000 };
   const net = { ...none, score: 5 };
   const boat = { ...none, boat: START + 300000 };
-  const harpoon = { ...none, gift: true };
+  const harpoon = none;
   const expected = [[1, bait], [9, bait], [10, net], [99, net], [100, boat], [499, boat], [500, harpoon], [5000, harpoon]];
   for (const [coins, effect] of expected) {
     const engine = makeEngine();
@@ -98,7 +98,6 @@ test('hediye sınır değerleri doğru etkiyi verir', () => {
         bait: fisher.baitUntil,
         boat: fisher.boatUntil,
         score: scoreOf(engine),
-        gift: notices.some((notice) => notice.kind === 'gift'),
       },
       effect,
       `${coins} jeton`,
@@ -115,6 +114,22 @@ test('zıpkın duyurusu öncelik 3, adı içerir ve hediye istemez', () => {
   assert.equal(notices[0].priority, 3);
   assert.match(notices[0].text, /u1/);
   assert.doesNotMatch(notices[0].text, /gönder|hediye at/i);
+});
+
+test('her hediye basamağı adı ve etkiyi söyleyen tek bir öncelik 3 duyurusu üretir', () => {
+  const expected = [[1, /yem/], [10, /ağ/], [100, /tekne/], [500, /zıpkın/]];
+  for (const [coins, effect] of expected) {
+    const engine = makeEngine();
+    engine.handle(event('comment'), START);
+    const notices = engine.handle(gift(coins), START);
+    const gifts = notices.filter((notice) => notice.kind === 'gift');
+    assert.equal(gifts.length, 1, `${coins} jeton`);
+    assert.equal(notices[0], gifts[0]);
+    assert.equal(gifts[0].priority, 3);
+    assert.match(gifts[0].text, /u1/);
+    assert.match(gifts[0].text, effect);
+    assert.doesNotMatch(gifts[0].text, /gönder|hediye at|hediye yolla/i);
+  }
 });
 
 test('teknede puan iki katıdır ve süre dolunca biter', () => {
