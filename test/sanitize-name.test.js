@@ -35,3 +35,14 @@ test('içinde kısa yasaklı hece geçen masum ad korunur', () => {
     assert.equal(sanitizeName(raw), raw);
   }
 });
+
+test('görünmeyen karakterlerden oluşan ad "Balıkçı" olur', () => {
+  for (const raw of ['\u3164\u3164', '\u115F', '\u2800\u2800', '\uFE0F\uFE0F', '\u0301\u0301']) {
+    assert.equal(sanitizeName(raw), 'Balıkçı', JSON.stringify(raw));
+  }
+  assert.equal(sanitizeName('A\u3164li\u2800'), 'Ali');
+});
+
+test('üst üste binen birleştirme işaretleri en çok 2 kalır', () => {
+  assert.equal(sanitizeName(`x${'\u0302'.repeat(10)}y`), 'x\u0302\u0302y');
+});

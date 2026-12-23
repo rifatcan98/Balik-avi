@@ -20,9 +20,12 @@ export function sanitizeName(raw) {
     .normalize('NFKC')
     .replace(/\s+/g, ' ')
     // Kontrol, yön değiştirme, görünmez karakterler ve HTML ayraçları.
-    .replace(/[\p{Cc}\p{Cf}\p{Cs}\p{Co}<>]/gu, '')
+    .replace(/[\p{Cc}\p{Cf}\p{Cs}\p{Co}\p{Default_Ignorable_Code_Point}\u2800<>]/gu, '')
+    // Üst üste binen birleştirme işaretleri satırın dışına taşar.
+    .replace(/(\p{M}{2})\p{M}+/gu, '$1')
     .replace(/ {2,}/g, ' ')
     .trim();
-  if (!clean || isBanned(clean)) return CONFIG.fallbackName;
+  // Harf, rakam, noktalama ya da simge yoksa ad görünmez.
+  if (!/[\p{L}\p{N}\p{P}\p{S}]/u.test(clean) || isBanned(clean)) return CONFIG.fallbackName;
   return [...clean].slice(0, CONFIG.maxNameLength).join('').trimEnd();
 }
