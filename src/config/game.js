@@ -7,6 +7,16 @@ export const CONFIG = {
   castCooldownMs: 8000,
   topCount: 5,
   bossIntervalMs: 480000,
+  boss: {
+    durationMs: 60000,
+    minHp: 20,
+    hpPerActivePlayer: 5,
+    activeWindowMs: 300000,
+    damagePerCast: 1,
+    damagePerCoin: 2, // dev balık varken her hediye
+    reward: 10, // yakalanınca her katılana puan
+    announceTop: 3,
+  },
   likesPerCast: 50,
   maxCastsPerLikeEvent: 5,
   shareBaitMs: 120000, // takip ve paylaşım

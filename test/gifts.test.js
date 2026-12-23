@@ -132,6 +132,13 @@ test('her hediye basamağı adı ve etkiyi söyleyen tek bir öncelik 3 duyurusu
   }
 });
 
+test('tekne ve yem duyuru cümleleri', () => {
+  const engine = makeEngine();
+  engine.handle(event('comment'), START);
+  assert.equal(engine.handle(gift(100), START)[0].text, 'u1 tekneye bindi, puanı ikiye katlandı!');
+  assert.equal(engine.handle(gift(1), START)[0].text, 'u1 iyi yem aldı!');
+});
+
 test('teknede puan iki katıdır ve süre dolunca biter', () => {
   const engine = makeEngine();
   engine.handle(gift(100), START);

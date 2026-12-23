@@ -31,3 +31,4 @@ TikTok canlı yayınında izleyicilerle birlikte oynanan oyun. Teknoloji: Node.j
 - 2026-12-23: Yapay zeka giriş dosyaları eklendi (CLAUDE, AGENTS, GEMINI, Copilot) ve web sohbeti başlangıç metni yazıldı.
 - 2026-12-23: Uygulama planı Görev 1 (ad temizleme, oyun motorunun temeli) yapıldı.
 - 2026-12-23: Uygulama planı Görev 2 (beğeni, takip/paylaşım, hediye etkileri) yapıldı. Zıpkının dev balık darbesi Görev 3'te bağlanacak (`engine.js` `harpoon`).
+- 2026-12-23: Uygulama planı Görev 3 (dev balık etkinliği, `src/game/boss.js`) yapıldı. Dev balık varken her hediye jeton başına 2 darbe, zıpkın ek 1000 darbe.

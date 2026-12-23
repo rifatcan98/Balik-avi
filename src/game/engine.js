@@ -1,4 +1,5 @@
 import { CONFIG } from '../config/game.js';
+import { createBoss } from './boss.js';
 import { sanitizeName } from './sanitize-name.js';
 
 export function pickFish(random, hasBait) {
@@ -25,9 +26,10 @@ export function createEngine({ now: startedAt, random }) {
   const visible = new Map();
   // Kişi başı henüz atışa dönüşmemiş beğeniler (katılmamış izleyiciler dahil).
   const spareLikes = new Map();
-  const nextBossAt = startedAt + CONFIG.bossIntervalMs;
+  let nextBossAt = startedAt + CONFIG.bossIntervalMs;
+  let boss = null;
 
-  function touch(userId, name) {
+  function touch(userId, name, now) {
     let player = players.get(userId);
     const isNew = !player;
     if (isNew) {
@@ -35,6 +37,7 @@ export function createEngine({ now: startedAt, random }) {
       players.set(userId, player);
     }
     player.name = name;
+    player.lastActiveAt = now;
     visible.delete(userId);
     if (visible.size >= CONFIG.maxVisibleFishers) {
       visible.delete(visible.keys().next().value);
@@ -43,12 +46,37 @@ export function createEngine({ now: startedAt, random }) {
     return { player, isNew };
   }
 
+  function topBossNames() {
+    return boss.contributors().slice(0, CONFIG.boss.announceTop).map(({ name }) => name);
+  }
+
+  function bossNotice(kind, text) {
+    return { kind, priority: 3, text };
+  }
+
+  function catchBoss() {
+    for (const { userId } of boss.contributors()) {
+      players.get(userId).score += CONFIG.boss.reward;
+    }
+    const names = topBossNames().join(', ');
+    boss = null;
+    return [bossNotice('boss-caught', `Dev balık yakalandı! En çok vuranlar: ${names}`)];
+  }
+
+  // Dev balık yoksa ya da süresi dolduysa darbe boşa gider.
+  function strike(player, damage, now) {
+    if (!boss || now >= boss.endsAt) return [];
+    return boss.hit(player.userId, player.name, damage) ? catchBoss() : [];
+  }
+
   function cast(player, now) {
     const fish = pickFish(random, player.baitUntil > now);
     const multiplier = player.boatUntil > now ? CONFIG.gifts.boat.scoreMultiplier : 1;
     player.score += fish.points * multiplier;
-    if (!fish.announce) return [];
-    return [{ kind: 'catch', priority: 2, text: `${player.name} ${fish.label} tuttu!` }];
+    const notices = fish.announce
+      ? [{ kind: 'catch', priority: 2, text: `${player.name} ${fish.label} tuttu!` }]
+      : [];
+    return [...notices, ...strike(player, CONFIG.boss.damagePerCast, now)];
   }
 
   function castMany(player, now, count) {
@@ -56,8 +84,8 @@ export function createEngine({ now: startedAt, random }) {
   }
 
   // Katılmamışsa göle ekler, sonra etkiyi uygular.
-  function act(event, effect) {
-    const { player, isNew } = touch(event.userId, sanitizeName(event.name));
+  function act(event, now, effect) {
+    const { player, isNew } = touch(event.userId, sanitizeName(event.name), now);
     const notices = isNew
       ? [{ kind: 'join', priority: 1, text: `${player.name} göle katıldı!` }]
       : [];
@@ -65,7 +93,7 @@ export function createEngine({ now: startedAt, random }) {
   }
 
   function onComment(event, now) {
-    return act(event, (player) => {
+    return act(event, now, (player) => {
       const command = typeof event.text === 'string' ? event.text.trim().toLocaleLowerCase('tr') : '';
       if (command !== CONFIG.castCommand || now - player.lastCastAt < CONFIG.castCooldownMs) return [];
       player.lastCastAt = now;
@@ -81,11 +109,11 @@ export function createEngine({ now: startedAt, random }) {
     const casts = Math.min(Math.floor(total / CONFIG.likesPerCast), CONFIG.maxCastsPerLikeEvent);
     // Yeni izleyici ilk atışını kazanana kadar göle eklenmez.
     if (!casts && !players.has(event.userId)) return [];
-    return act(event, (player) => castMany(player, now, casts));
+    return act(event, now, (player) => castMany(player, now, casts));
   }
 
   function onFollowOrShare(event, now) {
-    return act(event, (player) => {
+    return act(event, now, (player) => {
       player.baitUntil = extend(player.baitUntil, now, CONFIG.shareBaitMs);
       return [];
     });
@@ -95,27 +123,33 @@ export function createEngine({ now: startedAt, random }) {
     return { kind: 'gift', priority: 3, text: `${player.name} ${effectText}` };
   }
 
-  // Dev balık darbesi (CONFIG.gifts.harpoon.bossDamage) buraya bağlanacak.
-  function harpoon(player) {
-    return [giftNotice(player, 'altın zıpkını fırlattı!')];
+  // Zıpkın, her hediyenin jeton darbesine ek olarak büyük darbe vurur.
+  function harpoon(player, now) {
+    const notice = giftNotice(player, 'altın zıpkını fırlattı!');
+    return [notice, ...strike(player, CONFIG.gifts.harpoon.bossDamage, now)];
+  }
+
+  function applyGift(player, coins, now) {
+    const { bait, net, boat, harpoon: golden } = CONFIG.gifts;
+    if (coins >= golden.minCoins) return harpoon(player, now);
+    if (coins >= boat.minCoins) {
+      player.boatUntil = extend(player.boatUntil, now, boat.durationMs);
+      return [giftNotice(player, 'tekneye bindi, puanı ikiye katlandı!')];
+    }
+    if (coins >= net.minCoins) {
+      const catches = castMany(player, now, net.casts);
+      return [giftNotice(player, `ağ attı, ${net.casts} balık birden!`), ...catches];
+    }
+    player.baitUntil = extend(player.baitUntil, now, bait.durationMs);
+    return [giftNotice(player, 'iyi yem aldı!')];
   }
 
   function onGift(event, now) {
     const coins = positiveInteger(event.coins);
     if (!coins) return [];
-    const { bait, net, boat, harpoon: golden } = CONFIG.gifts;
-    return act(event, (player) => {
-      if (coins >= golden.minCoins) return harpoon(player);
-      if (coins >= boat.minCoins) {
-        player.boatUntil = extend(player.boatUntil, now, boat.durationMs);
-        return [giftNotice(player, 'tekneye bindi, puanı iki katı!')];
-      }
-      if (coins >= net.minCoins) {
-        const catches = castMany(player, now, net.casts);
-        return [giftNotice(player, `ağ attı, ${net.casts} balık birden!`), ...catches];
-      }
-      player.baitUntil = extend(player.baitUntil, now, bait.durationMs);
-      return [giftNotice(player, 'iyi yem aldı, sırada daha büyük balıklar!')];
+    return act(event, now, (player) => {
+      const notices = applyGift(player, coins, now);
+      return [...notices, ...strike(player, coins * CONFIG.boss.damagePerCoin, now)];
     });
   }
 
@@ -132,8 +166,23 @@ export function createEngine({ now: startedAt, random }) {
     return handlers.get(event.type)?.(event, now) ?? [];
   }
 
-  function tick() {
-    return [];
+  function activePlayerCount(now) {
+    const since = now - CONFIG.boss.activeWindowMs;
+    return [...players.values()].filter((player) => player.lastActiveAt >= since).length;
+  }
+
+  function tick(now) {
+    const notices = [];
+    if (boss && now >= boss.endsAt) {
+      boss = null;
+      notices.push(bossNotice('boss-escaped', 'Dev balık kaçtı!'));
+    }
+    if (!boss && now >= nextBossAt) {
+      boss = createBoss({ activePlayers: activePlayerCount(now), now });
+      nextBossAt = now + CONFIG.bossIntervalMs;
+      notices.push(bossNotice('boss-start', 'Dev balık geldi! Hep birlikte yakalayın!'));
+    }
+    return notices;
   }
 
   function snapshot(now) {
@@ -150,7 +199,7 @@ export function createEngine({ now: startedAt, random }) {
         .sort((a, b) => b.score - a.score)
         .slice(0, CONFIG.topCount)
         .map(({ name, score }) => ({ name, score })),
-      boss: null,
+      boss: boss && { hp: boss.hp, maxHp: boss.maxHp, endsAt: boss.endsAt, top: topBossNames() },
       nextBossAt,
     };
   }
