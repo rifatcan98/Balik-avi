@@ -40,7 +40,7 @@ test('ilk dev balık 480000 ms sonra boss-start ile gelir', () => {
   assert.equal(engine.snapshot(ARRIVAL - 1).boss, null);
   const notices = engine.tick(ARRIVAL);
   assert.deepEqual(kinds(notices), ['boss-start']);
-  assert.equal(notices[0].priority, 3);
+  assert.equal(notices[0].priority, 4);
   assert.deepEqual(engine.snapshot(ARRIVAL).boss, {
     hp: 20,
     maxHp: 20,
@@ -105,7 +105,7 @@ test('yakalanınca her katılan 10 puan alır, en çok katkı veren 3 ad duyurul
   const notices = engine.handle(gift('son', 5), ARRIVAL + 4);
   assert.deepEqual(kinds(notices), ['join', 'gift', 'boss-caught']);
   const caught = notices.at(-1);
-  assert.equal(caught.priority, 3);
+  assert.equal(caught.priority, 4);
   assert.match(caught.text, /son, cok, orta/);
   assert.doesNotMatch(caught.text, /\baz\b/);
   assert.deepEqual(scores(engine, ARRIVAL + 4), { az: 11, orta: 10, cok: 10, son: 10 });
@@ -119,7 +119,7 @@ test('60000 ms dolunca boss-escaped, ödül yok', () => {
   assert.deepEqual(engine.tick(ARRIVAL + 59999), []);
   const notices = engine.tick(ARRIVAL + 60000);
   assert.deepEqual(kinds(notices), ['boss-escaped']);
-  assert.equal(notices[0].priority, 3);
+  assert.equal(notices[0].priority, 4);
   assert.equal(engine.snapshot(ARRIVAL + 60000).boss, null);
   assert.deepEqual(scores(engine, ARRIVAL + 60000), { u1: 1 });
 });

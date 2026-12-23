@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createAnnouncer } from '../src/game/announcer.js';
+import { createEngine } from '../src/game/engine.js';
 
 const START = 1000;
 const HOWTO_AT = START + 180000;
@@ -86,4 +87,16 @@ test('howto cümleleri: en az 4 farklı, art arda aynısı yok, oynanışı anla
     assert.match(text, /beğeni/i);
     assert.doesNotMatch(text, /hediye|jeton|gönder|zıpkın|tekne/i);
   }
+});
+
+test('küçük hediye seli zıpkın ve dev balık duyurusunu düşürmez', () => {
+  const engine = createEngine({ now: START, random: () => 0 });
+  const announcer = make();
+  const gift = (userId, coins) => ({ type: 'gift', userId, name: userId, coins });
+  for (let i = 0; i < 20; i += 1) announcer.push(engine.handle(gift(`u${i}`, 1), START));
+  announcer.push(engine.handle(gift('zengin', 500), START));
+  announcer.push(engine.tick(START + 480000));
+  for (let i = 20; i < 60; i += 1) announcer.push(engine.handle(gift(`u${i}`, 1), START + 480000));
+  const [first, second] = [announcer.next(START), announcer.next(START + 2500)];
+  assert.deepEqual([first.effect, second.kind], ['harpoon', 'boss-start']);
 });

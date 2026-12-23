@@ -37,7 +37,9 @@ Windows "bilgisayarınızı korudu" derse: **Ek bilgi → Yine de çalıştır**
 2. Oyunu kapatıp `Baslat` dosyasına yeniden çift tıkla, ses düğmesine tıkla.
 3. **TikTok LIVE Studio** ya da **OBS** ile oyunun açık olduğu tarayıcı penceresini **pencere yakalama** olarak ekle. Ekran dikeydir (9:16); F11 ile tam ekran yapıp kenarları kırpabilirsin. Pencereyi simge durumuna küçültme, görüntü donar.
 4. Sesin yayına gittiğini kontrol et: pencere yakalama sesi almayabilir; masaüstü (ya da uygulama) sesi yakalamasını da açman gerekebilir. Bu, henüz OBS/LIVE Studio ile denenmedi.
-5. Canlı yayını başlat. Bağlanana kadar oyun ekranında kırmızı uyarı görünür ve oyun kendisi yeniden dener.
+5. Yayın boyunca oyun penceresini başka pencerelerle tamamen örtme; bir kısmı görünür kalsın ya da ikinci bir ekrana koy. Tamamen örtülen pencerede görüntü donabilir.
+6. Bilgisayarın uyku ve ekran kilidi ayarlarını yayın süresince kapat.
+7. Canlı yayını başlat. Bağlanana kadar oyun ekranında kırmızı uyarı görünür ve oyun kendisi yeniden dener.
 
 Oyun penceresinde **P** tuşu duraklatır ve devam ettirir. Duraklatılmışken gelen yorum, beğeni ve hediyeler sayılmaz.
 

@@ -106,17 +106,17 @@ test('hediye sınır değerleri doğru etkiyi verir', () => {
   }
 });
 
-test('zıpkın duyurusu öncelik 3, adı içerir ve hediye istemez', () => {
+test('zıpkın duyurusu öncelik 4, adı içerir ve hediye istemez', () => {
   const engine = makeEngine();
   engine.handle(event('comment'), START);
   const notices = engine.handle(gift(500), START);
   assert.equal(notices.length, 1);
-  assert.equal(notices[0].priority, 3);
+  assert.equal(notices[0].priority, 4);
   assert.match(notices[0].text, /u1/);
   assert.doesNotMatch(notices[0].text, /gönder|hediye at/i);
 });
 
-test('her hediye basamağı adı ve etkiyi söyleyen tek bir öncelik 3 duyurusu üretir', () => {
+test('her hediye basamağı adı ve etkiyi söyleyen tek bir duyuru (zıpkın 4, diğerleri 3) üretir', () => {
   const expected = [[1, /yem/], [10, /ağ/], [100, /tekne/], [500, /zıpkın/]];
   for (const [coins, effect] of expected) {
     const engine = makeEngine();
@@ -125,7 +125,7 @@ test('her hediye basamağı adı ve etkiyi söyleyen tek bir öncelik 3 duyurusu
     const gifts = notices.filter((notice) => notice.kind === 'gift');
     assert.equal(gifts.length, 1, `${coins} jeton`);
     assert.equal(notices[0], gifts[0]);
-    assert.equal(gifts[0].priority, 3);
+    assert.equal(gifts[0].priority, coins >= 500 ? 4 : 3);
     assert.match(gifts[0].text, /u1/);
     assert.match(gifts[0].text, effect);
     assert.doesNotMatch(gifts[0].text, /gönder|hediye at|hediye yolla/i);

@@ -322,12 +322,9 @@ function drawFisherName(ctx, fisher, now) {
   label(ctx, fisher.name, x, y + 55, { size: 32, color, width: COLUMN_WIDTH - 10 });
 }
 
-function startNotice({ kind, effect, text }, fishers, now) {
+function startNotice({ kind, effect, text, userId, name }, fishers, now) {
   notice = { text, at: now };
-  // Adı en uzun eşleşen: "Ayşe" ile "Ayşe 8" karışmaz.
-  const fisher = fishers
-    .filter((f) => text.startsWith(`${f.name} `))
-    .sort((a, b) => b.name.length - a.name.length)[0];
+  const fisher = fishers.find((f) => f.userId === userId);
   const spot = fisher ? slotPosition(slots.get(fisher.userId)) : { x: WIDTH / 2, y: 990 };
   if (kind === 'catch') {
     const fish = effect === 'rare' ? 'fish-rare' : 'fish-big';
@@ -337,7 +334,7 @@ function startNotice({ kind, effect, text }, fishers, now) {
     if (effect === 'net') addEffect({ type: 'net', ...spot, at: now });
     if (effect === 'harpoon') {
       addEffect({ type: 'harpoon', ...spot, at: now });
-      addEffect({ type: 'celebrate', title: 'ALTIN ZIPKIN!', name: fisher?.name ?? '', at: now + 700 });
+      addEffect({ type: 'celebrate', title: 'ALTIN ZIPKIN!', name, at: now + 700 });
     }
   } else if (kind === 'boss-caught') {
     addEffect({ type: 'celebrate', title: 'DEV BALIK YAKALANDI!', name: '', at: now });

@@ -112,8 +112,18 @@ async function togglePause() {
   }
 }
 
+// Yayın sırasında ekran uykuya geçmesin; desteklenmiyorsa ya da reddedilirse oyun yine çalışır.
+async function keepScreenAwake() {
+  try {
+    await navigator.wakeLock?.request('screen');
+  } catch (error) {
+    console.info(`Ekran açık tutulamadı: ${error.message}`);
+  }
+}
+
 startButton.addEventListener('click', () => {
   enableSpeech();
+  keepScreenAwake();
   startButton.hidden = true;
 });
 

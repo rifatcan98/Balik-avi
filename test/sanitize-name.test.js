@@ -46,3 +46,22 @@ test('görünmeyen karakterlerden oluşan ad "Balıkçı" olur', () => {
 test('üst üste binen birleştirme işaretleri en çok 2 kalır', () => {
   assert.equal(sanitizeName(`x${'\u0302'.repeat(10)}y`), 'x\u0302\u0302y');
 });
+
+test('küfür ve nefret söylemi aksan, rakam ve ayraçla gizlenemez', () => {
+  for (const raw of [
+    'amına koyayım', 'ananı sikerim', 'sikiş', 'o.r.o.s.p.u', 'o r o s p u', '0r0spu', 'oróspu', 'ÔRÓSPÛ',
+    'nigger', 'N1GG3R', 'zenci', 'ermeni dölü', 'hitler', 'HITLER', 'h.i.t.l.e.r', 'nazi',
+  ]) {
+    assert.equal(sanitizeName(raw), 'Balıkçı', raw);
+  }
+});
+
+test('kısaltınca ortaya çıkan yasaklı kelime gösterilmez', () => {
+  assert.equal(sanitizeName('aaaaaaaaaaaa amkoyu'), 'Balıkçı');
+});
+
+test('Türkçe harfli ve benzer yazılışlı masum adlar korunur', () => {
+  for (const raw of ['Sıla', 'Işık', 'Amine', 'Şamil', 'Nazife', 'Sıkı Can', 'José', 'Ali 1903']) {
+    assert.equal(sanitizeName(raw), raw);
+  }
+});

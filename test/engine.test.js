@@ -125,3 +125,11 @@ test('duyuru etkisi addan değil oyundan gelir', () => {
     engine.handle({ type: 'gift', userId: 'u1', name: 'zıpkını', coins }, START)[0].effect;
   assert.deepEqual([1, 10, 100, 500].map(gift), ['bait', 'net', 'boat', 'harpoon']);
 });
+
+test('catch ve gift duyuruları balıkçının userId ve adını taşır', () => {
+  const engine = makeEngine(() => 0.99);
+  const notices = engine.handle({ type: 'gift', userId: 'u1', name: ' Ali ', coins: 10 }, START);
+  const tagged = notices.filter(({ kind }) => kind === 'gift' || kind === 'catch');
+  assert.equal(tagged.length, 6);
+  for (const { userId, name } of tagged) assert.deepEqual([userId, name], ['u1', 'Ali']);
+});

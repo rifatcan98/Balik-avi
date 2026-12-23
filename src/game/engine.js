@@ -51,7 +51,8 @@ export function createEngine({ now: startedAt, random }) {
   }
 
   function bossNotice(kind, text) {
-    return { kind, priority: 3, text };
+    // Seyrek ve önemli: küçük hediye seli kuyruktan düşürmesin.
+    return { kind, priority: 4, text };
   }
 
   function catchBoss() {
@@ -69,12 +70,17 @@ export function createEngine({ now: startedAt, random }) {
     return boss.hit(player.userId, player.name, damage) ? catchBoss() : [];
   }
 
+  // Ekran, balıkçıyı metinden değil bu alanlardan tanır.
+  function who({ userId, name }) {
+    return { userId, name };
+  }
+
   function cast(player, now) {
     const fish = pickFish(random, player.baitUntil > now);
     const multiplier = player.boatUntil > now ? CONFIG.gifts.boat.scoreMultiplier : 1;
     player.score += fish.points * multiplier;
     const notices = fish.announce
-      ? [{ kind: 'catch', effect: fish.id, priority: 2, text: `${player.name} ${fish.label} tuttu!` }]
+      ? [{ kind: 'catch', effect: fish.id, priority: 2, ...who(player), text: `${player.name} ${fish.label} tuttu!` }]
       : [];
     return [...notices, ...strike(player, CONFIG.boss.damagePerCast, now)];
   }
@@ -121,7 +127,8 @@ export function createEngine({ now: startedAt, random }) {
 
   // effect çizim içindir; ekran etkisi izleyici adındaki kelimelerden tanınmaz.
   function giftNotice(player, effect, effectText) {
-    return { kind: 'gift', effect, priority: 3, text: `${player.name} ${effectText}` };
+    const priority = effect === 'harpoon' ? 4 : 3;
+    return { kind: 'gift', effect, priority, ...who(player), text: `${player.name} ${effectText}` };
   }
 
   // Zıpkın, her hediyenin jeton darbesine ek olarak büyük darbe vurur.
