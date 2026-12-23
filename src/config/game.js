@@ -7,6 +7,16 @@ export const CONFIG = {
   castCooldownMs: 8000,
   topCount: 5,
   bossIntervalMs: 480000,
+  likesPerCast: 50,
+  maxCastsPerLikeEvent: 5,
+  shareBaitMs: 120000, // takip ve paylaşım
+  // Hediye basamakları: jeton değeri en az minCoins olan en yüksek basamak uygulanır.
+  gifts: {
+    bait: { minCoins: 1, durationMs: 60000 },
+    net: { minCoins: 10, casts: 5 },
+    boat: { minCoins: 100, durationMs: 300000, scoreMultiplier: 2 },
+    harpoon: { minCoins: 500, bossDamage: 1000 },
+  },
   // weight: normal yem, baitWeight: iyi yem. announce: av duyurulur.
   fish: [
     { id: 'small', label: 'küçük balık', points: 1, weight: 60, baitWeight: 30, announce: false },

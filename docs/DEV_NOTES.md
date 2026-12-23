@@ -30,3 +30,4 @@ TikTok canlı yayınında izleyicilerle birlikte oynanan oyun. Teknoloji: Node.j
 - 2026-12-14: Proje temeli kuruldu (belgeler, launcher, boş sunucu).
 - 2026-12-23: Yapay zeka giriş dosyaları eklendi (CLAUDE, AGENTS, GEMINI, Copilot) ve web sohbeti başlangıç metni yazıldı.
 - 2026-12-23: Uygulama planı Görev 1 (ad temizleme, oyun motorunun temeli) yapıldı.
+- 2026-12-23: Uygulama planı Görev 2 (beğeni, takip/paylaşım, hediye etkileri) yapıldı. Zıpkının dev balık darbesi Görev 3'te bağlanacak (`engine.js` `harpoon`).
