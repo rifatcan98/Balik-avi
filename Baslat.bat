@@ -35,6 +35,14 @@ if errorlevel 1 (
   exit /b 1
 )
 
+node -e "process.exit(parseInt(process.versions.node) >= 22 ? 0 : 1)"
+if errorlevel 1 (
+  echo [!] Node.js surumu eski; 22 veya ustu gerekli. Kurulum sayfasi aciliyor...
+  start https://nodejs.org
+  pause
+  exit /b 1
+)
+
 call npm install --no-audit --no-fund
 if errorlevel 1 (
   echo [!] npm install basarisiz.
@@ -42,6 +50,5 @@ if errorlevel 1 (
   exit /b 1
 )
 
-start "" http://localhost:3000
-call npm start
+call npm start -- --open
 pause

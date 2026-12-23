@@ -21,8 +21,14 @@ if ! command -v node >/dev/null 2>&1; then
   exit 1
 fi
 
+node -e "process.exit(parseInt(process.versions.node) >= 22 ? 0 : 1)" || {
+  echo "[!] Node.js sürümü eski; 22 veya üstü gerekli. Kurulum sayfası açılıyor..."
+  open https://nodejs.org
+  read -r -p "Kurulumdan sonra Enter'a basın..."
+  exit 1
+}
+
 npm install --no-audit --no-fund || { echo "[!] npm install başarısız."; read -r -p "Enter..."; exit 1; }
 
-(sleep 2 && open http://localhost:3000) &
-npm start
+npm start -- --open
 read -r -p "Kapatmak için Enter..."

@@ -5,9 +5,15 @@
   "private": true,
   "main": "src/index.js",
   "scripts": {
-    "start": "node src/index.js"
+    "start": "node src/index.js",
+    "sim": "node src/index.js --sim",
+    "test": "node --test"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
+  },
+  "type": "module",
+  "dependencies": {
+    "tiktok-live-connector": "2.6.0"
   }
 }
