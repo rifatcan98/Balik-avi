@@ -63,6 +63,7 @@ Her 8 dakikada bir gelir, 60 saniye kalır. Her olta darbe 1, hediye jeton baş�
 Katılanı, büyük avı, hediyeyi ve dev balığı yazı balonu ve sesle duyurur. Duyurular sıraya girer; hediye önceliklidir; sıra dolunca önemsizler atılır. Hediye istemez; "nasıl oynanır" bilgisini en fazla 3 dakikada bir, değişen cümlelerle verir. Ses: tarayıcının Türkçe konuşma sesi (`speechSynthesis`); ses yoksa yalnızca yazı.
 
 ## Teknik yapı
+- Node.js 22 veya üstü gerekir (`tiktok-live-connector`'ın `got` ve `@sindresorhus/is` bağımlılıkları şart koşar).
 - `src/server`: web sunucusu, olayların tarayıcıya iletilmesi.
 - `src/tiktok`: bağlantı ve olayların ortak biçime çevrilmesi; kopunca artan beklemeyle yeniden bağlanma.
 - `src/sim`: benzetim modu (sahte izleyiciler).

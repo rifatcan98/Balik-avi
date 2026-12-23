@@ -3,12 +3,11 @@
 Her çalışma oturumunda başta oku, sonda güncelle.
 
 ## Proje özeti
-TikTok canlı yayınında izleyicilerle birlikte oynanan oyun. Teknoloji: Node.js + tarayıcıda çalışan oyun (OBS/TikTok Live Studio'ya eklenir). Oyun fikri henüz netleşmedi.
+TikTok canlı yayınında izleyicilerle birlikte oynanan oyun. Teknoloji: Node.js + tarayıcıda çalışan oyun (OBS/TikTok Live Studio'ya eklenir). Oyun: Balık Avı; ilk sürüm hazır, gerçek yayında denenmedi.
 
 ## Aktif işler
 | Kim | Dal | Konu / dosyalar |
 |-----|-----|-----------------|
-| Claude | ai/claude/oyun-tasarimi | Oyun tasarımı (onaylandı) ve uygulama planı: docs/superpowers/specs/2026-12-23-oyun-tasarimi-design.md |
 
 ## Kararlar
 | Tarih | Karar | Neden |
@@ -17,14 +16,20 @@ TikTok canlı yayınında izleyicilerle birlikte oynanan oyun. Teknoloji: Node.j
 | 2026-12-14 | Launcher: `Baslat.bat` / `Baslat.command`, `git pull --ff-only` | Çift tıkla güncelle ve çalıştır; yerel değişikliğin üzerine yazmaz |
 | 2026-12-14 | Her yapay zeka ayrı dalda çalışır | Çakışmayı önlemek |
 | 2026-12-23 | Oyun kendi kendine döner; kısa gözetimli oturumlar | Kullanıcı kameraya/sese çıkmayacak; kesintisiz yayın daha riskli |
+| 2026-12-23 | Node.js 22+ (`package.json` engines) | `tiktok-live-connector` bağımlılıkları (`got`, `@sindresorhus/is`) Node 22 istiyor |
 
 ## Yapılacaklar
-- [ ] Oyun fikrini ve oynanışı netleştir
-- [ ] TikTok canlı yayın bağlantısını seç ve dene
+- [x] Oyun fikrini ve oynanışı netleştir
+- [x] TikTok canlı yayın bağlantısını seç (`tiktok-live-connector`)
+- [ ] Gerçek yayında dene
+- [ ] Windows ve macOS'ta `Baslat` dosyalarını dene
+- [ ] OBS / TikTok LIVE Studio'da pencere yakalama ve sesi dene
+- [ ] Görselleri üret (`docs/ASSETS.md`)
 - [x] Test aracını seç, `CODING_RULES.md`'ye ekle (`node:test`)
 
 ## Fikirler / Sorunlar
--
+- Denenmedi: gerçek TikTok yayını, Windows, macOS, OBS / LIVE Studio'da ses, gerçek Türkçe konuşma sesi, üretilmiş görseller.
+- `tiktok-live-connector` AGPL-3.0: oyun dağıtılacak ya da satılacaksa lisans değerlendirilmeli.
 
 ## Oturum günlüğü
 - 2026-12-14: Proje temeli kuruldu (belgeler, launcher, boş sunucu).
@@ -35,4 +40,5 @@ TikTok canlı yayınında izleyicilerle birlikte oynanan oyun. Teknoloji: Node.j
 - 2026-12-23: Uygulama planı Görev 4 (duyuru kuyruğu, `src/game/announcer.js`) yapıldı. "Nasıl oynanır" duyurusunu (`howto`) kuyruk boşken `next()` kendisi üretir.
 - 2026-12-23: Uygulama planı Görev 5 (TikTok bağlantısı, `src/tiktok/`) yapıldı. Yalnızca sahte bağlantıyla test edildi; gerçek yayında denenmedi. `error` olayı yeniden bağlatmaz (yalnızca loglanır); `processInitialData` kapalı.
 - 2026-12-23: Uygulama planı Görev 6 (sunucu `src/server/`, benzetim `src/sim/`) yapıldı. `src/public/index.html` yer tutucu (Görev 7 değiştirecek). Sunucu oyun saati duraklatınca durur; `Snapshot.now` oyun zamanıdır.
-- 2026-12-23: Uygulama planı Görev 7 (oyun ekranı ve ses, `src/public/`) yapıldı. İsteğe bağlı görseller `src/public/assets/<ad>.png`; yoksa sunucu 204 döner ve sahne kodla çizilir. Ağ, zıpkın ve nadir balık efektleri duyuru metninden tanınır (`draw.js` `startNotice`; `engine.js` cümleleri değişirse güncellenmeli). Gerçek Türkçe ses, Windows/macOS ve OBS/Live Studio ile denenmedi.
+- 2026-12-23: Uygulama planı Görev 7 (oyun ekranı ve ses, `src/public/`) yapıldı. İsteğe bağlı görseller `src/public/assets/<ad>.png`; yoksa sunucu 204 döner ve sahne kodla çizilir. Ağ, zıpkın ve nadir balık efektleri duyurunun `effect` alanından tanınır (`draw.js` `startNotice`). Gerçek Türkçe ses, Windows/macOS ve OBS/Live Studio ile denenmedi.
+- 2026-12-23: Uygulama planı Görev 8 (belgeler, uçtan uca kontrol) yapıldı. Node 22+; `--open` ile tarayıcı sunucu hazır olunca açılır; 11 dakikalık benzetim hatasız geçti.
