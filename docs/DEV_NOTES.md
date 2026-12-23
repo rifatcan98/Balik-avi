@@ -34,3 +34,4 @@ TikTok canlı yayınında izleyicilerle birlikte oynanan oyun. Teknoloji: Node.j
 - 2026-12-23: Uygulama planı Görev 3 (dev balık etkinliği, `src/game/boss.js`) yapıldı. Dev balık varken her hediye jeton başına 2 darbe, zıpkın ek 1000 darbe.
 - 2026-12-23: Uygulama planı Görev 4 (duyuru kuyruğu, `src/game/announcer.js`) yapıldı. "Nasıl oynanır" duyurusunu (`howto`) kuyruk boşken `next()` kendisi üretir.
 - 2026-12-23: Uygulama planı Görev 5 (TikTok bağlantısı, `src/tiktok/`) yapıldı. Yalnızca sahte bağlantıyla test edildi; gerçek yayında denenmedi. `error` olayı yeniden bağlatmaz (yalnızca loglanır); `processInitialData` kapalı.
+- 2026-12-23: Uygulama planı Görev 6 (sunucu `src/server/`, benzetim `src/sim/`) yapıldı. `src/public/index.html` yer tutucu (Görev 7 değiştirecek). Sunucu oyun saati duraklatınca durur; `Snapshot.now` oyun zamanıdır.

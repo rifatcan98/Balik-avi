@@ -17,6 +17,14 @@ export const CONFIG = {
     reward: 10, // yakalanınca her katılana puan
     announceTop: 3,
   },
+  // Benzetim modu: her aralıkta bir sahte olay; weight olay türünün sıklığıdır.
+  sim: {
+    intervalMs: 700,
+    viewers: 40,
+    maxLikes: 80,
+    giftCoins: [1, 1, 1, 5, 10, 30, 100, 500],
+    weights: { comment: 60, like: 25, follow: 5, share: 4, gift: 6 },
+  },
   likesPerCast: 50,
   maxCastsPerLikeEvent: 5,
   shareBaitMs: 120000, // takip ve paylaşım
