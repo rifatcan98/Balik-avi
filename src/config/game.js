@@ -20,6 +20,11 @@ export const CONFIG = {
   likesPerCast: 50,
   maxCastsPerLikeEvent: 5,
   shareBaitMs: 120000, // takip ve paylaşım
+  announcer: {
+    maxQueue: 10,
+    minGapMs: 2500,
+    howtoIntervalMs: 180000,
+  },
   // Hediye basamakları: jeton değeri en az minCoins olan en yüksek basamak uygulanır.
   gifts: {
     bait: { minCoins: 1, durationMs: 60000 },
