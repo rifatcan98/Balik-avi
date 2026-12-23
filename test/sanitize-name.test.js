@@ -61,7 +61,10 @@ test('kısaltınca ortaya çıkan yasaklı kelime gösterilmez', () => {
 });
 
 test('Türkçe harfli ve benzer yazılışlı masum adlar korunur', () => {
-  for (const raw of ['Sıla', 'Işık', 'Amine', 'Şamil', 'Nazife', 'Sıkı Can', 'José', 'Ali 1903']) {
+  for (const raw of [
+    'Sıla', 'Işık', 'Amine', 'Şamil', 'Nazife', 'Sıkı Can', 'José', 'Ali 1903', 'Şehitler Ölmez', 'Şehitlerimiz',
+    'Sezen Cihan', 'Sezen Cinel', 'Özen Cingöz', 'Zencirci', 'Klasik Erim', 'Klasik İş',
+  ]) {
     assert.equal(sanitizeName(raw), raw);
   }
 });

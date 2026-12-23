@@ -1,12 +1,15 @@
 import { CONFIG } from '../config/game.js';
 
-// Kelimenin herhangi bir yerinde (ayraçlarla bölünmüş olsa da) geçerse yasak.
+// Kelimenin herhangi bir yerinde geçerse yasak.
 const BANNED_PARTS = [
   'orospu', 'siktir', 'sikeyim', 'sikerim', 'sikiş', 'amına', 'yarrak', 'amcık', 'pezevenk', 'kahpe', 'fuck',
-  'nigger', 'nigga', 'faggot', 'hitler', 'zenci', 'ermenidölü', 'yahudidölü', 'rumdölü', 'kürtdölü', 'arapdölü',
+  'nigger', 'nigga', 'faggot', 'ermenidölü', 'yahudidölü', 'rumdölü', 'kürtdölü', 'arapdölü',
+  'ermeni dölü', 'yahudi dölü', 'rum dölü', 'kürt dölü', 'arap dölü',
 ];
+// Yalnızca kelime başında yasak: "Şehitler" masumdur.
+const BANNED_STARTS = ['hitler'];
 // Masum adlarda da geçen kısa heceler: yalnızca tek başına kelimeyse yasak.
-const BANNED_WORDS = ['amk', 'aq', 'piç', 'göt', 'sik', 'ibne', 'nazi', 'heil', 'kike', 'kkk'];
+const BANNED_WORDS = ['amk', 'aq', 'piç', 'göt', 'sik', 'ibne', 'zenci', 'nazi', 'heil', 'kike', 'kkk'];
 const LOOKALIKE_DIGITS = { 0: 'o', 1: 'i', 3: 'e' };
 
 // Aksanları siler (Türkçe harfler kalır) ve harfe benzeyen rakamları çevirir.
@@ -17,13 +20,27 @@ function fold(text) {
     .replace(/[013]/g, (digit) => LOOKALIKE_DIGITS[digit]);
 }
 
+// Harf harf yazılanı ("o.r.o.s.p.u") birleştirir; diğer kelimeler ayrı kalır.
+function wordsOf(text) {
+  const words = [];
+  let spelling = false;
+  for (const token of text.split(/[^\p{L}]+/u).filter(Boolean)) {
+    const single = token.length === 1;
+    if (single && spelling) words[words.length - 1] += token;
+    else words.push(token);
+    spelling = single;
+  }
+  return words;
+}
+
 function isBanned(name) {
   // İki küçük harf dönüşümü: "SİKTİR" Türkçe kuralla, "SIKTIR" genel kuralla yakalanır.
   return [name.toLocaleLowerCase('tr'), name.toLowerCase()].map(fold).some((lower) => {
-    const joined = lower.replace(/[^\p{L}]+/gu, '');
+    const words = wordsOf(lower);
+    const text = words.join(' ');
     return (
-      BANNED_PARTS.some((part) => joined.includes(part)) ||
-      lower.split(/[^\p{L}]+/u).some((word) => BANNED_WORDS.includes(word))
+      BANNED_PARTS.some((part) => text.includes(part)) ||
+      words.some((word) => BANNED_WORDS.includes(word) || BANNED_STARTS.some((start) => word.startsWith(start)))
     );
   });
 }
